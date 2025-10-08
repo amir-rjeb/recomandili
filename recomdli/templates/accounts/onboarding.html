@@ -1,0 +1,201 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Onboarding{% endblock %}
+{% block content %}
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #60a5fa, #3b82f6, #2563eb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .onboarding-container {
+    display: flex;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    width: 900px;
+    max-width: 95%;
+    overflow: hidden;
+    animation: fadeIn 0.8s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Image de gauche */
+  .onboarding-image {
+    flex: 1;
+    background-image: url('https://img.freepik.com/free-vector/questionnaire-concept-illustration_114360-5441.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* Formulaire */
+  .onboarding-form {
+    flex: 1;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .onboarding-form h3 {
+    color: #1e3a8a;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+
+  .onboarding-form p.muted {
+    color: #6b7280;
+    font-size: 0.95rem;
+    text-align: center;
+    margin-bottom: 1.8rem;
+  }
+
+  .form-label {
+    display: block;
+    text-align: left;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 0.5rem;
+  }
+
+  select, input[type="text"], textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    outline: none;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+  }
+
+  select:focus, input:focus, textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  }
+
+  .form-check {
+    text-align: left;
+    margin-top: 1rem;
+  }
+
+  .form-check-label {
+    color: #4b5563;
+    margin-left: 8px;
+    font-size: 0.95rem;
+  }
+
+  .btn-primary {
+    background-color: #2563eb;
+    border: none;
+    border-radius: 10px;
+    padding: 0.8rem;
+    color: white;
+    font-weight: 600;
+    width: 100%;
+    margin-top: 1rem;
+    transition: background 0.3s;
+  }
+
+  .btn-primary:hover {
+    background-color: #1d4ed8;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .onboarding-container {
+      flex-direction: column;
+      width: 90%;
+    }
+    .onboarding-image {
+      display: none;
+    }
+    .onboarding-form {
+      padding: 2rem;
+    }
+  }
+</style>
+
+<div class="onboarding-container">
+  <div class="onboarding-image"></div>
+
+  <div class="onboarding-form">
+    <h3>Bienvenue sur Recomdli ! 👋</h3>
+    <p class="muted">Aidez-nous à mieux vous recommander des opportunités.</p>
+
+    <form method="post">
+      {% csrf_token %}
+      
+      <!-- Poste actuel (dropdown) -->
+      <div class="mb-3">
+        <label class="form-label">Votre poste</label>
+        <select name="role" class="form-select" required>
+          <option value="" disabled selected>Choisissez votre poste</option>
+          <option value="developpeur">Développeur</option>
+          <option value="designer">Designer</option>
+          <option value="chef_projet">Chef de projet</option>
+          <option value="marketing">Marketing</option>
+          <option value="finance">Finance</option>
+          <option value="autres">Autres</option>
+        </select>
+      </div>
+
+      <!-- Secteur d'activité (dropdown) -->
+      <div class="mb-3">
+        <label class="form-label">Secteur d'activité</label>
+        <select name="sector" class="form-select" required>
+          <option value="" disabled selected>Choisissez votre secteur</option>
+          <option value="tech">Tech</option>
+          <option value="marketing">Marketing</option>
+          <option value="finance">Finance</option>
+          <option value="rh">RH</option>
+          <option value="education">Éducation</option>
+          <option value="autres">Autres</option>
+        </select>
+      </div>
+
+      <!-- Objectif d'utilisation -->
+      <div class="mb-3">
+        <label class="form-label">Votre objectif principal sur Recomdli</label>
+        <select name="purpose" class="form-select" required>
+          <option value="" disabled selected>Choisissez une option</option>
+          <option value="emploi">Trouver un emploi</option>
+          <option value="decouverte">Découvrir des talents</option>
+          <option value="networking">Networking</option>
+          <option value="apprentissage">Apprentissage</option>
+        </select>
+      </div>
+
+      <!-- Où nous avez-vous rencontrés ? -->
+      <div class="mb-3">
+        <label class="form-label">Où nous avez-vous rencontrés ?</label>
+        <select name="source" class="form-select" required>
+          <option value="" disabled selected>Choisissez une option</option>
+          <option value="facebook">Facebook</option>
+          <option value="instagram">Instagram</option>
+          <option value="linkedin">LinkedIn</option>
+          <option value="youtube">YouTube</option>
+          <option value="autres">Autres</option>
+        </select>
+      </div>
+
+      <!-- Consentement newsletter -->
+      <div class="form-check mb-3">
+        {{ form.subscribe_news }}
+        <label class="form-check-label">Je souhaite recevoir des nouveautés</label>
+      </div>
+
+      <button class="btn btn-primary" type="submit">Terminer</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

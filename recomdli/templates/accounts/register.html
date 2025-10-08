@@ -1,0 +1,191 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Inscription{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow-y: auto;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .register-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60px 20px;
+  }
+
+  .card-centered {
+    background-color: rgba(255, 255, 255, 0.93);
+    padding: 40px 50px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  }
+
+  h3 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  label {
+    font-weight: 500;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .required::after {
+    content: " *";
+    color: red;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+  }
+
+  .btn-primary {
+    background-color: #007bff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    width: 100%;
+    margin-top: 15px;
+    transition: 0.3s;
+  }
+
+  .btn-primary:hover {
+    background-color: #0056b3;
+  }
+
+  .muted {
+    color: #555;
+    text-align: center;
+    margin-top: 15px;
+  }
+
+  a {
+    text-decoration: none;
+    color: #007bff;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .errorlist {
+    color: red;
+    font-size: 0.9em;
+    margin-top: 5px;
+  }
+</style>
+
+<div class="register-container">
+  <div class="card-centered">
+    <h3>Créer un compte</h3>
+    <p class="muted">Rejoignez Recomdli pour découvrir des talents.</p>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+  <!-- preserve next param so the view can redirect back after registration -->
+  <input type="hidden" name="next" value="{{ request.GET.next }}">
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <div class="form-row mt-2">
+        <label class="required">Prénom</label>
+        {{ form.first_name }}
+        {% for e in form.first_name.errors %}
+          <div class="errorlist">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="form-row mt-3">
+        <label class="required">Nom</label>
+        {{ form.last_name }}
+        {% for e in form.last_name.errors %}
+          <div class="errorlist">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="form-row mt-3">
+        <label class="required">Adresse e-mail</label>
+        {{ form.email }}
+        {% for e in form.email.errors %}
+          <div class="errorlist">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="form-row mt-3">
+        <label class="required">Téléphone</label>
+        {{ form.phone }}
+        {% for e in form.phone.errors %}
+          <div class="errorlist">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="form-row mt-3">
+        <label class="required">Mot de passe</label>
+        {{ form.password1 }}
+        {% for e in form.password1.errors %}
+          <div class="errorlist">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="form-row mt-3">
+        <label class="required">Confirmer le mot de passe</label>
+        {{ form.password2 }}
+        {% for e in form.password2.errors %}
+          <div class="errorlist">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <button type="submit" class="btn btn-primary">S'inscrire</button>
+    </form>
+
+    <p class="muted">
+      Déjà inscrit ? <a href="{% url 'login' %}">Se connecter</a>
+    </p>
+  </div>
+</div>
+<script>
+  // autofocus
+  document.addEventListener('DOMContentLoaded', function () {
+    var first = document.querySelector('[name="first_name"]');
+    if (first) first.focus();
+
+    var form = document.querySelector('form');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      var required = ['email','password1','password2'];
+      var missing = [];
+      required.forEach(function (name) {
+        var el = form.querySelector('[name="'+name+'"]');
+        if (!el) return;
+        if (!el.value || el.value.trim() === '') missing.push(name);
+      });
+      if (missing.length) {
+        e.preventDefault();
+        // show a toast using Bootstrap if available
+        var msg = 'Veuillez remplir les champs obligatoires : ' + missing.join(', ');
+        alert(msg); // fallback
+      }
+    });
+  });
+</script>
+{% endblock %}
